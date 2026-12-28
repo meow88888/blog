@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>花嫁妆阁｜新娘化妆配套</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:light;--bg:#fbf4f4;--card:#fff;--ink:#3b1824;--soft:#7d5a66;--wine:#6d1f3a;--gold:#a47d38;--p1:#f3d9dc;--p2:#e9c4cb;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#211017;--card:#2e1822;--ink:#f8e9ec;--soft:#c9a9b3;--wine:#8d2d4d;--gold:#d9b56c;--p1:#4a2634;--p2:#3a1c29}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#211017;--card:#2e1822;--ink:#f8e9ec;--soft:#c9a9b3;--wine:#8d2d4d;--gold:#d9b56c;--p1:#4a2634;--p2:#3a1c29}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Serif SC',serif;line-height:1.8}
+header{text-align:center;padding:64px 20px 40px}
+h1{font-size:clamp(2.2rem,8vw,4rem);margin:0;font-weight:600;letter-spacing:.12em}
+header p{color:var(--soft);margin:12px 0 24px}
+.btn{display:inline-block;background:var(--wine);color:#fff;text-decoration:none;padding:12px 28px;border-radius:40px;border:1px solid var(--gold)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+main{max-width:1000px;margin:auto;padding:0 20px}
+article{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;align-items:center;padding:36px 0;border-top:1px solid var(--gold)}
+.pic{width:100%;max-width:340px;aspect-ratio:4/5;margin:auto;border-radius:200px 200px 8px 8px;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:7px;background:linear-gradient(160deg,var(--p1),var(--p2));display:grid;place-items:center;overflow:hidden}
+.pic svg{width:58%;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pic img{width:100%;height:100%;object-fit:cover}
+h2{margin:0;font-size:1.6rem}
+.price{font-size:2rem;color:var(--gold);margin:4px 0}
+ul{padding-left:1.2em;color:var(--soft)}
+footer{text-align:center;padding:48px 20px}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+#lang{position:fixed;right:12px;top:12px;margin-top:env(safe-area-inset-top,0px);z-index:2}
+#edit{position:fixed;right:16px;bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+dialog{width:min(560px,94vw);background:var(--card);color:var(--ink);border:1px solid var(--gold);border-radius:12px}
+dialog label{display:block;margin:10px 0}
+dialog input,dialog textarea{width:100%;font:inherit;padding:8px;background:var(--bg);color:var(--ink);border:1px solid var(--gold);border-radius:6px}
+fieldset{border:1px solid var(--gold);border-radius:8px;margin:16px 0}
+h1,h2{font-family:'Cormorant Garamond','Noto Serif SC',serif}
+section{max-width:1000px;margin:auto;padding:48px 20px;text-align:center}
+.hero{display:block;width:min(1000px,100%);max-height:70vh;object-fit:cover;margin:auto}
+.about{width:min(360px,100%);border-radius:200px 200px 8px 8px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover}
+blockquote{margin:24px 0}
+#book{display:grid;gap:10px;max-width:480px;margin:auto;text-align:left}
+#book input,#book select,#book textarea{width:100%;font:inherit;padding:10px;background:var(--card);color:var(--ink);border:1px solid var(--gold);border-radius:6px}
+.pic svg.art{width:100%;height:100%}
+</style>
+</head>
+<body>
+<button id="lang" class="btn">English</button>
+<header><h1 id="shop"></h1><p id="tag"></p><a class="btn" id="top" target="_blank" rel="noopener"></a></header>
+<img class="hero" id="hero" alt="">
+<section><h2 data-t="about"></h2><p id="intro"></p><img class="about" id="about" alt=""></section>
+<section><h2 data-t="work"></h2><div class="gal" id="gal"></div></section>
+<section><h2 data-t="serv"></h2></section>
+<main id="list"></main>
+<section id="rev-s"><h2 data-t="rev"></h2><div id="rev"></div></section>
+<section><h2 data-t="date"></h2><form id="book">
+<label><span data-t="name"></span><input name="n" required></label>
+<label><span data-t="tel"></span><input name="t" type="tel" required></label>
+<label><span data-t="day"></span><input name="d" type="date" required></label>
+<label><span data-t="svc"></span><select name="s" id="svc"></select></label>
+<label><span data-t="note"></span><textarea name="m" rows="3"></textarea></label>
+<button class="btn" data-t="send"></button></form></section>
+<footer><h2 id="h-date" hidden></h2><p><span id="h-num"></span><strong id="num"></strong></p><a class="btn" id="bottom" target="_blank" rel="noopener"></a></footer>
+<button id="edit" class="btn" hidden>✏️ 编辑内容</button>
+<dialog id="dlg"><h2>编辑内容</h2><div id="fields"></div><p id="msg" role="status"></p>
+<button type="button" class="btn" id="save">下载新版网页</button> <button type="button" id="close">关闭</button></dialog>
+<script type="application/json" id="data">{"shop": "Momo 新娘妆造", "shop_en": "Momo: Becoming Beautiful", "tag": "让每一位新娘自信发光", "tag_en": "Bridal artistry that glows", "phone": "601128887201", "packs": [{"n": "新娘妆", "n_en": "Bridal Makeup", "p": "RM 2,000", "d": "优雅精致的婚礼妆容\n约 2 小时", "d_en": "Elegant, refined wedding-day look\nAbout 2 hours", "photo": "https://images.pexels.com/photos/35538642/pexels-photo-35538642.jpeg?auto=compress&cs=tinysrgb&w=900"}, {"n": "婚纱照妆", "n_en": "Pre-wedding Shoot Makeup", "p": "RM 2,000", "d": "记录婚前最美的一刻\n约 1 小时 30 分钟", "d_en": "For your most beautiful pre-wedding photos\nAbout 1.5 hours", "photo": "https://images.pexels.com/photos/34327720/pexels-photo-34327720.jpeg?auto=compress&cs=tinysrgb&w=900"}, {"n": "婚礼伴娘妆", "n_en": "Bridesmaid Makeup", "p": "RM 400", "d": "亲友妆容精致得体\n约 1 小时 30 分钟", "d_en": "Polished looks for family and friends\nAbout 1.5 hours", "photo": "https://images.pexels.com/photos/28863317/pexels-photo-28863317.jpeg?auto=compress&cs=tinysrgb&w=900"}, {"n": "晚宴化妆", "n_en": "Evening Makeup", "p": "RM 500", "d": "约 1 小时", "d_en": "About 1 hour", "photo": "https://images.pexels.com/photos/39904258/pexels-photo-39904258.jpeg?auto=compress&cs=tinysrgb&w=900"}, {"n": "化妆师", "n_en": "Makeup Artist", "p": "RM 500", "d": "约 1 小时", "d_en": "About 1 hour", "photo": "https://images.pexels.com/photos/20593260/pexels-photo-20593260.jpeg?auto=compress&cs=tinysrgb&w=900"}], "hero": "https://static.wixstatic.com/media/9cebaf_a15f83daf7be4c3ab48f5cd047d44420~mv2.webp/v1/fill/w_980,h_735,al_c,q_85,enc_auto/9cebaf_a15f83daf7be4c3ab48f5cd047d44420~mv2.webp", "about": "https://static.wixstatic.com/media/9cebaf_cb6909a91f3d4ea6940014f797315d4b~mv2.webp/v1/fill/w_980,h_1307,al_c,q_85,enc_auto/9cebaf_cb6909a91f3d4ea6940014f797315d4b~mv2.webp", "g0": "https://static.wixstatic.com/media/9cebaf_a15f83daf7be4c3ab48f5cd047d44420~mv2.webp/v1/fill/w_980,h_735,al_c,q_85,enc_auto/9cebaf_a15f83daf7be4c3ab48f5cd047d44420~mv2.webp", "g1": "https://static.wixstatic.com/media/9cebaf_cb6909a91f3d4ea6940014f797315d4b~mv2.webp/v1/fill/w_980,h_1307,al_c,q_85,enc_auto/9cebaf_cb6909a91f3d4ea6940014f797315d4b~mv2.webp", "g2": "https://static.wixstatic.com/media/9cebaf_7555857fc6554eaabd08fd92b9a31e30~mv2.webp/v1/fill/w_980,h_1307,al_c,q_85,enc_auto/9cebaf_7555857fc6554eaabd08fd92b9a31e30~mv2.webp", "intro": "momo 专注高端新娘妆容，以细腻的技术与审美，呈现每位新娘独有的魅力。", "intro_en": "momo specialises in refined bridal makeup, bringing out each bride's own beauty with careful technique and a delicate eye.", "reviews": "", "reviews_en": ""}</script>
+<script>
+const $=id=>document.getElementById(id);
+const SOURCE=document.documentElement.cloneNode(true);
+const ICONS=["<path d=\"M20 70 32 35l20 22L60 20l8 37 20-22 12 35zM22 80h76\"/><circle cx=\"60\" cy=\"14\" r=\"4\"/><circle cx=\"30\" cy=\"29\" r=\"4\"/><circle cx=\"90\" cy=\"29\" r=\"4\"/>", "<circle cx=\"60\" cy=\"50\" r=\"9\"/><path d=\"M60 41c-8-24-32-8-9 7-27-4-22 27 3 10-9 27 21 27 12 0 25 17 30-14 3-10 23-15-1-31-9-7M60 68v36M60 92c-20 2-26-12-26-12s20-4 26 12\"/>", "<path d=\"M28 20h28l-3 30c-3 14-19 14-22 0zM42 61v35M28 98h28M66 30l27 6-10 29c-6 13-21 9-20-5zM74 70 64 103M51 104l27 7\"/>", "<rect x=\"15\" y=\"38\" width=\"90\" height=\"62\" rx=\"8\"/><path d=\"M40 38l7-14h26l7 14\"/><circle cx=\"60\" cy=\"69\" r=\"20\"/><circle cx=\"60\" cy=\"69\" r=\"11\"/>", "<path d=\"M32 62h22v46H32zM36 62V42h14v20M36 42V26l14-9v25M80 108l-4-50h16l-4 50zM84 58c-22-10-13-38 0-46 13 8 22 36 0 46\"/>"];
+const art=i=>{
+const [c1,c2]=[["#7a2242","#2d0c19"],["#4d3657","#1d1226"],["#a8606f","#55232f"],["#24394f","#0c1522"],["#6e4b3a","#2a1a13"]][i%5];
+let w="";for(let a=35;a<=325;a+=14.5){const big=Math.round((a-35)/14.5)%4===0;
+w+=`<g transform="rotate(${a+180} 200 235) translate(200 107)"><path d="M0 0q14-12 30-3q-14 12-30 3M0 0q-12 13-27 10q9-15 27-10" fill="url(#gd${i})" opacity=".75"/>${big?[0,72,144,216,288].map(r=>`<ellipse cy="-9" rx="7" ry="10" transform="rotate(${r})" fill="#f7dfe0" opacity=".92"/>`).join("")+'<circle r="4" fill="#d9b56c"/>':'<circle cy="-7" r="2.5" fill="#fff3d6"/>'}</g>`}
+return `<svg class="art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="bg${i}" cy=".42" r=".8"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient><linearGradient id="gd${i}" x2="1" y2="1"><stop stop-color="#f8e7b4"/><stop offset=".5" stop-color="#c99a4b"/><stop offset="1" stop-color="#f1d79a"/></linearGradient></defs>
+<rect width="400" height="500" fill="url(#bg${i})"/><path d="M28 476V200a172 172 0 0 1 344 0v276z" fill="none" stroke="url(#gd${i})" stroke-width="1.5"/>
+<circle cx="200" cy="235" r="106" fill="none" stroke="url(#gd${i})"/>${w}
+<g transform="translate(128 163) scale(1.2)" fill="none" stroke="url(#gd${i})" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[[0,3,1,2,4][i%5]]}</g>
+<text x="200" y="432" text-anchor="middle" fill="url(#gd${i})" font-family="'Cormorant Garamond',serif" font-size="30" letter-spacing="3">${["The Bride","Pre-Wedding","Bridesmaids","Soirée","Artistry"][i%5]}</text></svg>`};
+let data=JSON.parse($("data").textContent),lang="zh";
+try{lang=localStorage.getItem("lang")||"zh"}catch(e){}
+const T={zh:{about:"momo 的核心",work:"精选作品集",serv:"我们的服务",rev:"新娘好评",name:"姓名",tel:"电话",day:"婚礼日期",svc:"服务需求",note:"其他需求",send:"用 WhatsApp 发送预约",book:"WhatsApp 预约",pick:"预约此配套",date:"预订您的好日子",num:"WhatsApp 联络号码：",check:"查询档期",hi:"您好，我想咨询新娘化妆配套。",want:"您好，我想预约",ask:"您好，我想查询档期。"},
+en:{about:"About momo",work:"Portfolio",serv:"Our Services",rev:"Kind Words",name:"Name",tel:"Phone",day:"Wedding date",svc:"Service",note:"Other requests",send:"Send via WhatsApp",book:"Book on WhatsApp",pick:"Book this package",date:"Reserve your date",num:"WhatsApp: ",check:"Check availability",hi:"Hello, I would like to ask about your bridal makeup packages.",want:"Hello, I would like to book: ",ask:"Hello, I would like to check your available dates."}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const L=(o,k)=>(lang==="en"&&o[k+"_en"])||o[k]||"";
+const okImg=u=>/^(data:image\/|https:\/\/)/.test(u||"");
+const wa=m=>`https://wa.me/${String(data.phone).replace(/\D/g,"")}?text=${encodeURIComponent(m)}`;
+function render(){
+const t=T[lang];document.documentElement.lang=lang==="en"?"en":"zh-CN";
+document.title=L(data,"shop")+(lang==="en"?" | Bridal Makeup":"｜新娘化妆配套");
+$("lang").textContent=lang==="en"?"中文":"English";
+$("shop").textContent=L(data,"shop");$("tag").textContent=L(data,"tag");
+$("h-date").textContent=t.date;$("h-num").textContent=t.num;$("num").textContent="+"+data.phone;
+$("top").textContent=t.book;$("top").href=wa(t.hi);$("bottom").textContent=t.check;$("bottom").href=wa(t.ask);
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+$("intro").textContent=L(data,"intro");
+for(const k of ["hero","about"]){$(k).hidden=!okImg(data[k]);if(okImg(data[k]))$(k).src=data[k]}
+$("gal").innerHTML=["g0","g1","g2"].filter(k=>okImg(data[k])).map(k=>`<img src="${esc(data[k])}" alt="">`).join("");
+const r=L(data,"reviews").split("\n").filter(Boolean);$("rev-s").hidden=!r.length;
+$("rev").innerHTML=r.map(x=>`<blockquote>${esc(x)}</blockquote>`).join("");
+const sel=$("svc").selectedIndex;$("svc").innerHTML=data.packs.map(k=>`<option>${esc(L(k,"n"))}</option>`).join("");$("svc").selectedIndex=Math.max(sel,0);
+$("list").innerHTML=data.packs.map((k,i)=>`<article><div class="pic">${okImg(k.photo)?`<img src="${esc(k.photo)}" alt="${esc(L(k,"n"))}">`:art(i)}</div>
+<div><h2>${esc(L(k,"n"))}</h2><p class="price">${esc(k.p)}</p><ul>${L(k,"d").split("\n").filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+<a class="btn" target="_blank" rel="noopener" href="${esc(wa(t.want+L(k,"n")+" ("+k.p+")"))}">${t.pick}</a></div></article>`).join("");
+}
+$("book").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),t=T[lang];
+location.href=wa([t.want+f.get("s"),t.name+": "+f.get("n"),t.tel+": "+f.get("t"),t.day+": "+f.get("d"),f.get("m")].join("\n"))};
+$("lang").onclick=()=>{lang=lang==="en"?"zh":"en";try{localStorage.setItem("lang",lang)}catch(e){}render()};
+const field=(label,key,i,area)=>{const v=(i===""?data:data.packs[i])[key];return `<label>${label}${area?`<textarea rows="3" data-k="${key}" data-i="${i}">${esc(v)}</textarea>`:`<input data-k="${key}" data-i="${i}" value="${esc(v)}">`}</label>`};
+function form(){$("fields").innerHTML=field("店名","shop","")+field("店名（英文）","shop_en","")+field("标语","tag","")+field("标语（英文）","tag_en","")+field("WhatsApp 号码（例：60123456789）","phone","")+field("简介","intro","",1)+field("简介（英文）","intro_en","",1)+field("客人好评（每行一则）","reviews","",1)+field("客人好评（英文）","reviews_en","",1)+[["hero","首页大图"],["about","简介照片"],["g0","作品 1"],["g1","作品 2"],["g2","作品 3"]].map(([k,n])=>`<label>${n}<input type="file" accept="image/*" data-up="${k}"></label>`).join("")+data.packs.map((k,i)=>`<fieldset><legend>配套 ${i+1}</legend>${field("名称","n",i)}${field("名称（英文）","n_en",i)}${field("价格","p",i)}${field("内容（每行一项）","d",i,1)}${field("内容（英文）","d_en",i,1)}<label>照片<input type="file" accept="image/*" data-up="${i}"></label></fieldset>`).join("")}
+$("fields").oninput=e=>{const {k,i}=e.target.dataset;if(k){(i===""?data:data.packs[i])[k]=e.target.value;render()}};
+$("fields").onchange=async e=>{const i=e.target.dataset.up,f=e.target.files&&e.target.files[0];if(i===undefined||!f)return;
+try{const im=await createImageBitmap(f),s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+const url=c.toDataURL("image/jpeg",.82);if(/^\d+$/.test(i))data.packs[i].photo=url;else data[i]=url;render();$("msg").textContent="照片已加入"}catch(err){$("msg").textContent="无法读取这张照片，请用 JPG 或 PNG。"}};
+$("save").onclick=()=>{const copy=SOURCE.cloneNode(true);copy.querySelector("#data").textContent=JSON.stringify(data).replace(/</g,"\\u003c");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["<!doctype html>\n"+copy.outerHTML],{type:"text/html"}));a.download="index.html";a.click();$("msg").textContent="已下载新版 index.html，请上传覆盖旧文件。"};
+$("edit").onclick=()=>{form();$("dlg").showModal()};
+$("close").onclick=()=>$("dlg").close();
+const mode=()=>$("edit").hidden=location.hash!=="#edit";
+addEventListener("hashchange",mode);mode();render();
+</script>
+</body>
+</html>
